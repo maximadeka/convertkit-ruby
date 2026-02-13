@@ -1,6 +1,5 @@
 require "convertkit/errors"
 require "faraday"
-require "faraday_middleware"
 require "json"
 
 module Convertkit
@@ -36,7 +35,6 @@ module Convertkit
     def faraday_connection(api_key, api_secret)
       Faraday.new do |f|
         f.url_prefix = "https://api.convertkit.com/v3/"
-        f.adapter :net_http
 
         f.options.timeout = Convertkit.configuration.timeout
         f.options.open_timeout = Convertkit.configuration.open_timeout
@@ -49,6 +47,8 @@ module Convertkit
         f.params['api_key'] = api_key if api_key
 
         f.response :json, content_type: /\bjson$/
+
+        f.adapter :net_http
       end
     end
 
